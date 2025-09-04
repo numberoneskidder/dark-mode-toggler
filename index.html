@@ -5,30 +5,45 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Dark Mode Toggle</title>
   <style>
-    body {
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
       transition: background-color 0.3s ease, color 0.3s ease;
       background-color: white;
       color: black;
+      font-family: sans-serif;
     }
 
-    body.dark-mode {
+    .dark-mode {
       background-color: #121212;
       color: white;
     }
 
+    .container {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100%;
+    }
+
     button {
       padding: 10px 20px;
-      margin: 20px;
+      font-size: 1rem;
       cursor: pointer;
     }
   </style>
 </head>
 <body>
-  <button onclick="toggleDarkMode()">Toggle Dark Mode</button>
+  <div class="container">
+    <h1>Toggle Dark Mode</h1>
+    <button onclick="toggleDarkMode()">Dark Mode</button>
+  </div>
 
   <script>
     function toggleDarkMode() {
-      document.body.classList.toggle('dark-mode');
+      document.documentElement.classList.toggle('dark-mode');
     }
   </script>
 </body>
